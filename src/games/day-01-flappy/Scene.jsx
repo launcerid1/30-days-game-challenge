@@ -1,7 +1,6 @@
 import { useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import PhysicsWorld from '../../shared/PhysicsWorld.jsx'
-import PostFX from '../../shared/PostFX.jsx'
 import Plane from './components/Plane.jsx'
 import Pipe from './components/Pipe.jsx'
 
@@ -24,8 +23,6 @@ function Scene({ planePos, pipes }) {
       <orthographicCamera makeDefault position={[0, 0, 10]} zoom={45} near={0.1} far={100} />
       <ambientLight intensity={0.7} />
       <directionalLight position={[5, 10, 5]} intensity={1} />
-
-      <PostFX />
 
       {/* Clouds */}
       <mesh position={[-2, 2, -2]}>

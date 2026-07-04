@@ -1,4 +1,3 @@
-import PostFX from '../../shared/PostFX.jsx'
 import Player from './components/Player.jsx'
 import Platform from './components/Platform.jsx'
 import Coin from './components/Coin.jsx'
@@ -25,8 +24,6 @@ function Scene({ player, coins, goomba }) {
       <orthographicCamera makeDefault position={[0, 0, 10]} zoom={40} near={0.1} far={100} />
       <ambientLight intensity={0.7} />
       <directionalLight position={[5, 10, 5]} intensity={1} />
-
-      <PostFX />
 
       {/* Clouds */}
       <mesh position={[-4, 3, -3]}>
