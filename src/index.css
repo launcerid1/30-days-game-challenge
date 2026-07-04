@@ -192,14 +192,29 @@ body {
   flex: 1;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
   min-height: 0;
+  overflow: hidden;
 }
 
-.game-screen > canvas {
-  flex: 1;
+.game-screen__canvas-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+  aspect-ratio: 16 / 9;
+  border: 4px solid #334155;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  background: #0f172a;
+}
+
+.game-screen__canvas-wrapper > canvas {
   width: 100% !important;
   height: 100% !important;
-  min-height: 500px;
+  display: block;
 }
 
 .game-screen__ui {

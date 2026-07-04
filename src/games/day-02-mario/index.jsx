@@ -45,9 +45,11 @@ function Day02Mario() {
           </div>
         )}
       </div>
-      <Canvas>
-        <Scene playerRef={playerRef} coins={coins} />
-      </Canvas>
+      <div className="game-screen__canvas-wrapper">
+        <Canvas>
+          <Scene playerRef={playerRef} coins={coins} />
+        </Canvas>
+      </div>
     </div>
   )
 }

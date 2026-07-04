@@ -42,9 +42,11 @@ function Day01Flappy() {
           </div>
         )}
       </div>
-      <Canvas>
-        <Scene planePos={planePos} pipes={pipes} />
-      </Canvas>
+      <div className="game-screen__canvas-wrapper">
+        <Canvas>
+          <Scene planePos={planePos} pipes={pipes} />
+        </Canvas>
+      </div>
     </div>
   )
 }
