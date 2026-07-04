@@ -6,7 +6,7 @@ import { useMarioGame } from './hooks/useMarioGame.js'
 
 function Day02Mario() {
   const { score, lives, gameOver, isPlaying } = useGameState()
-  const { playerRef, coins, jump, restart } = useMarioGame()
+  const { player, coins, goomba, jump, restart } = useMarioGame()
 
   const handleClick = useCallback(() => {
     if (gameOver) restart()
@@ -47,7 +47,7 @@ function Day02Mario() {
       </div>
       <div className="game-screen__canvas-wrapper">
         <Canvas>
-          <Scene playerRef={playerRef} coins={coins} />
+          <Scene player={player} coins={coins} goomba={goomba} />
         </Canvas>
       </div>
     </div>

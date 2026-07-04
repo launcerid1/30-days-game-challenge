@@ -1,13 +1,26 @@
-import PhysicsWorld from '../../shared/PhysicsWorld.jsx'
 import PostFX from '../../shared/PostFX.jsx'
 import Player from './components/Player.jsx'
 import Platform from './components/Platform.jsx'
 import Coin from './components/Coin.jsx'
 import Goomba from './components/Goomba.jsx'
 
-function Scene({ playerRef, coins }) {
+const platforms = [
+  { x: -5, y: -3, size: [1.5, 1, 1.5], color: '#4caf50' },
+  { x: -3.5, y: -3, size: [1.5, 1, 1.5], color: '#4caf50' },
+  { x: -2, y: -3, size: [1.5, 1, 1.5], color: '#4caf50' },
+  { x: -0.5, y: -3, size: [1.5, 1, 1.5], color: '#4caf50' },
+  { x: 1, y: -3, size: [1.5, 1, 1.5], color: '#4caf50' },
+  { x: 2.5, y: -3, size: [1.5, 1, 1.5], color: '#4caf50' },
+  { x: 4, y: -3, size: [1.5, 1, 1.5], color: '#4caf50' },
+  { x: 5.5, y: -3, size: [1.5, 1, 1.5], color: '#4caf50' },
+  { x: 2, y: -1, size: [2, 0.4, 1.5], color: '#795548' },
+  { x: -2, y: 0, size: [1.5, 0.4, 1.5], color: '#795548' },
+  { x: 4, y: -0.5, size: [1.5, 0.4, 1.5], color: '#795548' },
+]
+
+function Scene({ player, coins, goomba }) {
   return (
-    <PhysicsWorld gravity={[0, -15, 0]}>
+    <>
       <color attach="background" args={['#87CEEB']} />
       <orthographicCamera makeDefault position={[0, 0, 10]} zoom={40} near={0.1} far={100} />
       <ambientLight intensity={0.7} />
@@ -29,27 +42,22 @@ function Scene({ playerRef, coins }) {
         <meshStandardMaterial color="#ffffff" opacity={0.9} transparent />
       </mesh>
 
-      {/* Ground blocks */}
-      {[-5, -3.5, -2, -0.5, 1, 2.5, 4, 5.5].map((x) => (
-        <Platform key={x} position={[x, -3, 0]} size={[1.5, 1, 1.5]} color="#4caf50" />
+      {/* Platforms */}
+      {platforms.map((p, i) => (
+        <Platform key={i} position={[p.x, p.y, 0]} size={p.size} color={p.color} />
       ))}
 
-      {/* Floating platforms */}
-      <Platform position={[2, -1, 0]} size={[2, 0.4, 1.5]} color="#795548" />
-      <Platform position={[-2, 0, 0]} size={[1.5, 0.4, 1.5]} color="#795548" />
-      <Platform position={[4, -0.5, 0]} size={[1.5, 0.4, 1.5]} color="#795548" />
-
       {/* Player */}
-      <Player ref={playerRef} />
+      <Player x={player.x} y={player.y} />
 
       {/* Goomba enemy */}
-      <Goomba position={[2.5, -2.4, 0]} />
+      {goomba.alive && <Goomba x={goomba.x} y={goomba.y} />}
 
       {/* Coins */}
       {coins.filter((c) => !c.collected).map((c, i) => (
         <Coin key={i} position={[c.x, c.y, 0]} />
       ))}
-    </PhysicsWorld>
+    </>
   )
 }
 
