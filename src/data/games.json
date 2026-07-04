@@ -1,0 +1,18 @@
+[
+  {
+    "id": "day-01",
+    "title": "Flappy Plane 3D",
+    "date": "Day 01",
+    "description": "Flappy Bird versi pesawat 3D dengan neon glow. Migrasi dari repo flappy-plane.",
+    "route": "/day-01",
+    "thumbnail": "https://img.shields.io/badge/Flappy%20Plane-3D%20Neon-00d4ff?style=for-the-badge"
+  },
+  {
+    "id": "day-02",
+    "title": "Mario-Lite 3D",
+    "date": "Day 02",
+    "description": "Platformer side-scroll 3D sederhana. Migrasi dari repo PERCOBAAN-2.",
+    "route": "/day-02",
+    "thumbnail": "https://img.shields.io/badge/Mario-Lite-3D%20Side--scroll-ff4757?style=for-the-badge"
+  }
+]
